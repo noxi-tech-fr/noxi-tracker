@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NoXi — Tracker de productivité</title>
+  <meta name="theme-color" content="#2a0f17">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NoXi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;500;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-kicker">— suivi de productivité —</span>
+      <h1><span class="name">NoXi</span> <em>tracker</em></h1>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="mois" role="tab">Mensuel</button>
+      <button class="tab" data-tab="semaine" role="tab">Hebdo</button>
+      <button class="tab" data-tab="objectifs" role="tab">Objectifs</button>
+    </nav>
+    <span id="syncState" class="sync" aria-live="polite"></span>
+    <button class="btn install-btn" id="installBtn" hidden>⬇ Installer</button>
+    <button class="icon-btn" id="openSettings" title="Réglages" aria-label="Réglages">⚙</button>
+  </header>
+
+  <main id="app"></main>
+
+  <form id="login" class="login" hidden autocomplete="on">
+    <div class="login-card">
+      <img src="/icons/icon.svg" alt="" width="72" height="72">
+      <span class="brand-kicker">— espace privé —</span>
+      <h2><span class="name">NoXi</span> <em>tracker</em></h2>
+      <label>Identifiant
+        <input id="loginUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </label>
+      <label>Mot de passe
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="loginMsg" class="login-msg" role="alert"></p>
+      <button class="btn" type="submit">Se connecter</button>
+    </div>
+  </form>
+
+  <dialog id="settings">
+    <form method="dialog" class="dlg">
+      <h2>Réglages</h2>
+      <p class="hint">Tes émojis d'humeur, du pire au meilleur.</p>
+      <div class="mood-edit" id="moodEdit"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="exportBtn">Exporter (JSON)</button>
+        <label class="btn ghost">Importer<input type="file" id="importInput" accept="application/json" hidden></label>
+        <button type="button" class="btn danger" id="resetBtn">Tout effacer</button>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="logoutBtn">Se déconnecter</button>
+      </div>
+      <div class="dlg-actions end">
+        <button class="btn" value="ok">Fermer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
